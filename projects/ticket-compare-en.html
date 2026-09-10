@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ticket &amp; Pass Comparison — Case Study · Wu Szu-Chu</title>
-<meta name="description" content="Ticket & Pass Comparison: an AI-powered travel-ticket comparison tool. A case study from strategy decision to product specs to a self-built MVP.">
+<meta name="description" content="Ticket &amp; Pass Comparison: the product design for an AI-powered travel-ticket comparison tool. A case study from strategy decision to market evaluation to PRD and system-architecture specs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -25,13 +25,14 @@
     <div class="wrap">
       <p class="kicker">Side Project · CASE STUDY</p>
       <h1>Ticket &amp; Pass Comparison</h1>
-      <p class="lede">An AI-powered travel-ticket comparison tool — plan your itinerary by drag-and-drop and the system computes the most cost-effective ticket combination in near real time, cutting the choice paralysis and budget anxiety of independent travellers.</p>
+      <p class="lede">The product design for an AI-powered travel-ticket comparison tool — plan your itinerary by drag-and-drop and the system computes the most cost-effective ticket combination in near real time, cutting the choice paralysis and budget anxiety of independent travellers.</p>
+      <p class="note" style="margin-top:14px;">Status: product planning and specs complete; build under evaluation. This page presents the product design and decision process (PRD / UJM / architecture and prompt specs) — not a shipped product.</p>
       <div class="meta-row">
-        <span class="badge b-live">In development · MVP</span>
-        <span class="chip">Solo PM · AI-assisted build</span>
+        <span class="badge b-live">Spec complete · build TBD</span>
+        <span class="chip">Solo PM · product planning &amp; spec</span>
         <span class="chip mono">Google Gemini API</span>
         <span class="chip mono">Search Grounding</span>
-        <span class="chip mono">i18n 中/EN/日</span>
+        <span class="chip mono">i18n 中/EN</span>
       </div>
     </div>
   </header>
@@ -67,13 +68,14 @@
 
     <section class="block">
       <h2 class="sec"><span class="en">Solution</span>Solution &amp; key features</h2>
+      <p class="body">The core features and technical approach defined in the spec (design stage):</p>
       <ul class="feat">
         <li><b>AI travel-data search engine</b> — integrates the Google Gemini API with Search grounding, streaming back attractions / tickets / passes / transit options to keep data fresh.</li>
         <li><b>Visual itinerary planner</b> — a drag-and-drop two-column UI (resource library on the left, multi-day itinerary on the right), with pass-coverage hints, multi-city tabs, and per-day transit settings.</li>
         <li><b>Fully automatic comparison engine</b> — on any itinerary change, the backend recomputes every purchase combination against a "buy-everything-separately" baseline (800ms debounce to avoid overload).</li>
         <li><b>AI smart summary</b> — turns the structured comparison into a natural-language "conclusion + reasons + differences", flags the best-value option, and shows terms & last-updated reminders.</li>
         <li><b>URL as single source of truth (SSOT)</b> — core state (location / days / items) lives in the URL, so itineraries are shareable, bookmarkable, and restored on return.</li>
-        <li><b>Internationalisation</b> — Traditional Chinese / English / Japanese, with AI output matching the interface language.</li>
+        <li><b>Internationalisation</b> — Traditional Chinese and English, with AI output matching the interface language.</li>
       </ul>
     </section>
 

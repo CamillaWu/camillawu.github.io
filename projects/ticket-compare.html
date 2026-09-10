@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>票券通卡比價王 — Case Study · 吳思竺 Wu Szu-Chu</title>
-<meta name="description" content="票券通卡比價王：AI 驅動的旅遊票券比價工具。從策略決策、產品規格到自建 MVP 的完整案例。">
+<meta name="description" content="票券通卡比價王：AI 驅動的旅遊票券比價工具產品規劃。從策略決策、市場評估到 PRD 與系統架構規格的完整案例。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -25,13 +25,14 @@
     <div class="wrap">
       <p class="kicker">個人專案 · CASE STUDY</p>
       <h1>票券通卡比價王</h1>
-      <p class="lede">AI 驅動的旅遊票券比價工具——用拖曳規劃行程，系統近即時自動算出「最划算」的票券組合，降低自由行旅客的選擇困難與財務焦慮。</p>
+      <p class="lede">一款 AI 驅動的旅遊票券比價工具的產品規劃——讓旅客用拖曳規劃行程，系統近即時算出「最划算」的票券組合，降低自由行旅客的選擇困難與財務焦慮。</p>
+      <p class="note" style="margin-top:14px;">狀態：產品規劃與規格已完成，實作評估中。本頁呈現的是產品設計與決策過程（PRD／UJM／架構與 Prompt 規格），非已上線產品。</p>
       <div class="meta-row">
-        <span class="badge b-live">開發中 MVP</span>
-        <span class="chip">個人專案 · Solo PM · AI 輔助開發</span>
+        <span class="badge b-live">規劃完成 · 實作評估中</span>
+        <span class="chip">個人專案 · Solo PM · 產品規劃與規格</span>
         <span class="chip mono">Google Gemini API</span>
         <span class="chip mono">Search Grounding</span>
-        <span class="chip mono">i18n 中/EN/日</span>
+        <span class="chip mono">i18n 中/EN</span>
       </div>
     </div>
   </header>
@@ -67,13 +68,14 @@
 
     <section class="block">
       <h2 class="sec"><span class="en">Solution</span>解法與核心功能</h2>
+      <p class="body">以下為規格中定義的核心功能與技術方案（設計階段）：</p>
       <ul class="feat">
         <li><b>AI 旅遊數據搜尋引擎</b>：串接 Google Gemini API 並開啟 Search grounding，流式回傳景點／門票／通票／交通票，確保資訊即時性。</li>
         <li><b>視覺化行程規劃器</b>：可拖曳的雙欄介面（左側資源庫、右側多日行程區），含通票覆蓋提示、多地頁籤與每日交通次數設定。</li>
         <li><b>全自動比價引擎</b>：行程任何變動即在後端重算所有購票組合，與「單獨全買」基準比較（800ms 防抖避免過載）。</li>
         <li><b>AI 智能摘要</b>：把結構化比價結果轉成「結論＋原因＋差異點」的自然語言，醒目標記最划算方案，並附條款與更新時間提醒。</li>
         <li><b>URL 為唯一事實來源（SSOT）</b>：地點／天數／項目等核心狀態寫入網址，可分享、可書籤、回訪自動還原。</li>
-        <li><b>國際化</b>：繁體中文／English／日本語，AI 生成內容與介面語言一致。</li>
+        <li><b>國際化</b>：繁體中文與 English 雙語，AI 生成內容與介面語言一致。</li>
       </ul>
     </section>
 
