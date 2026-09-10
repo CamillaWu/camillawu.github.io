@@ -1,3 +1,5 @@
 prepros-6.config
 .claude/
 .cvsrc/
+print-assets/
+.DS_Store
