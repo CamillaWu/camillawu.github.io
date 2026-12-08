@@ -77,7 +77,7 @@
           <tr><td>Should the AI calculate prices?</td><td>ChatGPT and Gemini on the same trap-laden problems</td><td>39 of 40 correct</td><td>Prices still come from the rule engine, but the reason changed from "AI miscalculates" to <b>auditable and consistent every time</b></td></tr>
           <tr><td>Can the AI read pass terms?</td><td>3 real passes, answer key written by me from official terms, 3 runs each</td><td>61% on trap questions (bar: 80%)</td><td>Don't trust raw AI reads; build an "AI reads, code checks, human confirms" data pipeline</td></tr>
           <tr><td>Do reasoning rules in the prompt help?</td><td>3 unseen passes, with and without the rules</td><td>87% both ways</td><td>No effect, removed; remaining errors handled with data-contract fields</td></tr>
-          <tr><td>Can unofficial sources fill gaps?</td><td>Official sites hidden, 4 cases × 3 runs, three rounds</td><td>0 wrong adoptions in 36 judgements</td><td>Only accept sources newer than the latest official revision</td></tr>
+          <tr><td>Can unofficial sources fill gaps?</td><td>Official sites hidden, 4 cases × 3 runs</td><td>0 wrong adoptions in 36 judgements over three rounds</td><td>Only accept sources newer than the latest official revision</td></tr>
         </tbody>
       </table>
       </div>
@@ -141,15 +141,27 @@
 
     <section class="block">
       <h2 class="sec"><span class="en">Artifacts</span>Project documents</h2>
-      <p class="body">Early planning documents (excerpts, in Chinese). The shipped product differs from them; this page is current.</p>
+      <p class="body">Public versions of the project documents, December 2026 (in Chinese).</p>
       <div class="artifacts">
-        <a class="artifact" href="../assets/ticket-compare-PRD.pdf" target="_blank" rel="noopener">
+        <a class="artifact" href="../assets/ticket-compare-1-product-brief.pdf" target="_blank" rel="noopener">
           <span class="ico">PDF</span>
-          <span class="atext"><b>Product Requirements (PRD)</b><small>Early version · problem / goals / features / metrics</small></span>
+          <span class="atext"><b>Product brief</b><small>Problem · users · AI boundary · MVP scope · metrics</small></span>
         </a>
-        <a class="artifact" href="../assets/ticket-compare-tech-blueprint.pdf" target="_blank" rel="noopener">
+        <a class="artifact" href="../assets/ticket-compare-2-strategy.pdf" target="_blank" rel="noopener">
           <span class="ico">PDF</span>
-          <span class="atext"><b>Technical Blueprint</b><small>Early version · architecture · API · front-end</small></span>
+          <span class="atext"><b>Competition &amp; positioning</b><small>Five competitor groups · two pivots · three pillars</small></span>
+        </a>
+        <a class="artifact" href="../assets/ticket-compare-3-ai-evals.pdf" target="_blank" rel="noopener">
+          <span class="ico">PDF</span>
+          <span class="atext"><b>AI evaluation report</b><small>Arithmetic 39/40 · term reading 61% · prompt rules</small></span>
+        </a>
+        <a class="artifact" href="../assets/ticket-compare-4-hypotheses.pdf" target="_blank" rel="noopener">
+          <span class="ico">PDF</span>
+          <span class="atext"><b>Hypothesis log</b><small>21 hypotheses · thresholds · status</small></span>
+        </a>
+        <a class="artifact" href="../assets/ticket-compare-5-architecture.pdf" target="_blank" rel="noopener">
+          <span class="ico">PDF</span>
+          <span class="atext"><b>Architecture &amp; cost</b><small>Pipelines · external services · unit cost</small></span>
         </a>
       </div>
     </section>

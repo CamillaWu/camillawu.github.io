@@ -77,7 +77,7 @@
           <tr><td>金額該不該交給 AI 算？</td><td>同一組含陷阱的題目考 ChatGPT 與 Gemini</td><td>40 題答對 39 題</td><td>界線不變，金額仍由規則引擎算；但理由從「AI 會算錯」改成<b>可稽核、每次結果一樣</b></td></tr>
           <tr><td>AI 讀得懂通票條款嗎？</td><td>3 張真實通票條款，標準答案由我讀官方原文寫，各跑 3 次</td><td>陷阱題 61%（門檻 80%）</td><td>不直接相信 AI 讀的結果，建一條「AI 讀、程式檢查、人工確認」的資料流程</td></tr>
           <tr><td>在 prompt 加推論規則有用嗎？</td><td>換 3 張沒考過的票，比較加規則前後</td><td>前後都是 87%</td><td>沒效果，拿掉；剩下的錯改用資料欄位處理</td></tr>
-          <tr><td>官方沒寫清楚時，能用網路上的說法嗎？</td><td>遮住官方網站，只給非官方來源，4 個案例各跑 3 次，共三輪</td><td>36 次判斷，採用錯誤 0 次</td><td>只採用比官方最近一次改正更新的來源，舊說法一律不用</td></tr>
+          <tr><td>官方沒寫清楚時，能用網路上的說法嗎？</td><td>遮住官方網站，只給非官方來源，4 個案例各 3 次</td><td>三輪合計 36 次判斷，採用錯誤 0 次</td><td>只採用比官方最近一次改正更新的來源，舊說法一律不用</td></tr>
         </tbody>
       </table>
       </div>
@@ -141,15 +141,27 @@
 
     <section class="block">
       <h2 class="sec"><span class="en">Artifacts</span>專案文件</h2>
-      <p class="body">早期規劃階段的文件（節錄）。上線版本跟這兩份有出入，以本頁為準。</p>
+      <p class="body">從專案文件整理出的公開版（2026 年 12 月）。</p>
       <div class="artifacts">
-        <a class="artifact" href="../assets/ticket-compare-PRD.pdf" target="_blank" rel="noopener">
+        <a class="artifact" href="../assets/ticket-compare-1-product-brief.pdf" target="_blank" rel="noopener">
           <span class="ico">PDF</span>
-          <span class="atext"><b>產品需求文件 (PRD)</b><small>早期版本 · 問題 / 目標 / 功能 / 指標</small></span>
+          <span class="atext"><b>產品摘要</b><small>問題 · 目標客群 · AI 職責界線 · MVP 範圍 · 指標</small></span>
         </a>
-        <a class="artifact" href="../assets/ticket-compare-tech-blueprint.pdf" target="_blank" rel="noopener">
+        <a class="artifact" href="../assets/ticket-compare-2-strategy.pdf" target="_blank" rel="noopener">
           <span class="ico">PDF</span>
-          <span class="atext"><b>技術藍圖 Technical Blueprint</b><small>早期版本 · 系統架構 · API · 前端策略</small></span>
+          <span class="atext"><b>競品與定位</b><small>五組對手 · 定位翻案兩次 · 三支柱 · 打臉條件</small></span>
+        </a>
+        <a class="artifact" href="../assets/ticket-compare-3-ai-evals.pdf" target="_blank" rel="noopener">
+          <span class="ico">PDF</span>
+          <span class="atext"><b>AI 評測報告</b><small>算術 39/40 · 讀條款陷阱題 61% · prompt 規則無效</small></span>
+        </a>
+        <a class="artifact" href="../assets/ticket-compare-4-hypotheses.pdf" target="_blank" rel="noopener">
+          <span class="ico">PDF</span>
+          <span class="atext"><b>假設台帳</b><small>21 條假設 · 門檻 · 驗證狀態</small></span>
+        </a>
+        <a class="artifact" href="../assets/ticket-compare-5-architecture.pdf" target="_blank" rel="noopener">
+          <span class="ico">PDF</span>
+          <span class="atext"><b>系統架構與成本</b><small>資料線與產品線 · 外部服務 · 單位成本</small></span>
         </a>
       </div>
     </section>
