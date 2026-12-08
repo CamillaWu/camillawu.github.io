@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ticket &amp; Pass Comparison — Case Study · Wu Szu-Chu</title>
-<meta name="description" content="Ticket &amp; Pass Comparison: the product design for an AI-powered travel-ticket comparison tool. A case study from strategy decision to market evaluation to PRD and system-architecture specs.">
+<meta name="description" content="Ticket & Pass Comparison: a travel-pass calculator taken from spec to launch. Evaluations decided what the AI does; every price comes from a rule engine.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -23,16 +23,17 @@
 
   <header class="case-hero">
     <div class="wrap">
-      <p class="kicker">Side Project · CASE STUDY</p>
+      <p class="kicker">SIDE PROJECT · CASE STUDY</p>
       <h1>Ticket &amp; Pass Comparison</h1>
-      <p class="lede">The product design for an AI-powered travel-ticket comparison tool — plan your itinerary by drag-and-drop and the system computes the most cost-effective ticket combination in near real time, cutting the choice paralysis and budget anxiety of independent travellers.</p>
-      <p class="note" style="margin-top:14px;">Status: product planning and specs complete; build under evaluation. This page presents the product design and decision process (PRD / UJM / architecture and prompt specs) — not a shipped product.</p>
+      <p class="lede">A workspace for independent travellers who already have an itinerary and can't decide whether a travel pass is worth it. Lay out the trip, and the system compares every pass combination and tells you the cheapest way to buy — and why.</p>
+      <p class="note" style="margin-top:14px;">Status: MVP launched in December 2026 (<a href="https://passcompare.vercel.app" target="_blank" rel="noopener">passcompare.vercel.app</a>). Only Hokkaido runs on real pass data; other regions use demo data. User testing comes after launch, so there is no user data yet. The product UI is Traditional Chinese.</p>
       <div class="meta-row">
-        <span class="badge b-live">Spec complete · build TBD</span>
-        <span class="chip">Solo PM · product planning &amp; spec</span>
+        <span class="badge b-live">Live · MVP</span>
+        <span class="chip">Side project · spec to launch</span>
+        <span class="chip mono">Next.js · TypeScript</span>
         <span class="chip mono">Google Gemini API</span>
-        <span class="chip mono">Search Grounding</span>
-        <span class="chip mono">i18n 中/EN</span>
+        <span class="chip mono">Google Maps Platform</span>
+        <span class="chip mono">Built with AI coding tools</span>
       </div>
     </div>
   </header>
@@ -40,109 +41,115 @@
   <main class="wrap">
     <section class="block">
       <h2 class="sec"><span class="en">Problem</span>The problem</h2>
-      <p class="body">When planning a trip, independent travellers face a bewildering mix of attraction tickets, city passes, and transit cards. They spend hours comparing options yet still aren't sure they've made the most economical choice — and that uncertainty creates real budget anxiety that drags down the whole experience.</p>
+      <p class="body">Independent travellers face a maze of attraction tickets, city passes, and transit cards. They spend hours researching and still aren't sure they bought the right thing.</p>
       <div class="callout">
         <div class="lab">Core insight</div>
-        General-purpose AI (ChatGPT / Gemini) can chat about itineraries, but lacks three things: <b>real-time price data</b>, a <b>visual planning interface</b>, and a <b>purpose-built comparison engine</b>. That gap is the opportunity.
+        People rarely buy the wrong pass because of bad arithmetic. They buy it because they <b>misread the terms</b>: when validity starts, which transit is excluded, whether an attraction is free or only discounted. In my tests, general-purpose AI almost never got the arithmetic wrong, but got only about 60% of the tricky term questions right. That gap is the opportunity.
       </div>
     </section>
 
     <section class="block">
-      <h2 class="sec"><span class="en">The Decision</span>Why "Ticket Comparison"</h2>
-      <p class="body">This is one focused slice of a broader vision ("Universal Travel Helper"). I used a <b>CRISPE evaluation</b> to weigh three options on "user value × technical feasibility × cost" — and, as a solo PM with limited resources, chose the MVP that solves one high-value pain point precisely and is controllable to ship.</p>
+      <h2 class="sec"><span class="en">The Decision</span>Why this product</h2>
+      <p class="body">This is one slice of a broader concept, the Universal Travel Helper. I used a <b>CRISPE</b> framing to compare three options on user value × technical feasibility × cost, and picked the MVP one person could actually ship that solves a single high-value pain point.</p>
       <div class="tbl-scroll">
       <table class="tbl">
         <thead><tr><th>Option</th><th>User value</th><th>Feasibility</th><th>Cost</th><th>Decision</th></tr></thead>
         <tbody>
-          <tr><td>A · Immersive budget guardian</td><td>Highest</td><td class="hi">Low</td><td>High</td><td>Dropped: data & AI-estimation bar too high to ship solo</td></tr>
-          <tr class="pick"><td><b>B · Lean ticket comparison</b></td><td>High</td><td class="hi">High</td><td>Controllable</td><td><b class="hi">✓ Chosen as MVP</b>: clear value, focused cost</td></tr>
-          <tr><td>C · Community spend wiki</td><td>Medium</td><td>Medium</td><td>Medium</td><td>Dropped: unstable data quality, off the AI positioning</td></tr>
+          <tr><td>A · Immersive budget guard</td><td>Highest</td><td class="hi">Low</td><td>High</td><td>Dropped: data and AI-forecast bar too high for one person</td></tr>
+          <tr class="pick"><td><b>B · Lean pass comparison</b></td><td>High</td><td class="hi">High</td><td>Contained</td><td><b class="hi">✓ Chosen as MVP</b>: clear value, focused cost</td></tr>
+          <tr><td>C · Community spend log</td><td>Medium</td><td>Medium</td><td>Medium</td><td>Dropped: unstable data quality, off-positioning</td></tr>
         </tbody>
       </table>
       </div>
       <div class="callout">
         <div class="lab">Out of scope</div>
-        The MVP focuses on the <b>pre-purchase</b> comparison decision, deliberately excluding expense tracking, overspend alerts, and in-trip spending — to avoid scope creep and ship on time.
+        The MVP covers only the decision <b>before</b> buying. Expense tracking, accounts, share links, an English UI, child fares and group travel are all post-MVP, each with a written reason.
       </div>
     </section>
 
     <section class="block">
-      <h2 class="sec"><span class="en">Solution</span>Solution &amp; key features</h2>
-      <p class="body">The core features and technical approach defined in the spec (design stage):</p>
+      <h2 class="sec"><span class="en">Key Decisions</span>Evaluate first, then decide what the AI does</h2>
+      <p class="body">Every AI decision started as a falsifiable hypothesis with a threshold, then a test. The project tracks 21 hypotheses in a hypothesis log.</p>
+      <div class="tbl-scroll">
+      <table class="tbl">
+        <thead><tr><th>Question</th><th>Test</th><th>Result</th><th>Decision</th></tr></thead>
+        <tbody>
+          <tr><td>Should the AI calculate prices?</td><td>ChatGPT and Gemini on the same trap-laden problems</td><td>39 of 40 correct</td><td>Prices still come from the rule engine, but the reason changed from "AI miscalculates" to <b>auditable and consistent every time</b></td></tr>
+          <tr><td>Can the AI read pass terms?</td><td>3 real passes, answer key written by me from official terms, 3 runs each</td><td>61% on trap questions (bar: 80%)</td><td>Don't trust raw AI reads; build an "AI reads, code checks, human confirms" data pipeline</td></tr>
+          <tr><td>Do reasoning rules in the prompt help?</td><td>3 unseen passes, with and without the rules</td><td>87% both ways</td><td>No effect, removed; remaining errors handled with data-contract fields</td></tr>
+          <tr><td>Can unofficial sources fill gaps?</td><td>Official sites hidden, 4 cases × 3 runs, three rounds</td><td>0 wrong adoptions in 36 judgements</td><td>Only accept sources newer than the latest official revision</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2 class="sec"><span class="en">Solution</span>What shipped</h2>
       <ul class="feat">
-        <li><b>AI travel-data search engine</b> — integrates the Google Gemini API with Search grounding, streaming back attractions / tickets / passes / transit options to keep data fresh.</li>
-        <li><b>Visual itinerary planner</b> — a drag-and-drop two-column UI (resource library on the left, multi-day itinerary on the right), with pass-coverage hints, multi-city tabs, and per-day transit settings.</li>
-        <li><b>Fully automatic comparison engine</b> — on any itinerary change, the backend recomputes every purchase combination against a "buy-everything-separately" baseline (800ms debounce to avoid overload).</li>
-        <li><b>AI smart summary</b> — turns the structured comparison into a natural-language "conclusion + reasons + differences", flags the best-value option, and shows terms & last-updated reminders.</li>
-        <li><b>URL as single source of truth (SSOT)</b> — core state (location / days / items) lives in the URL, so itineraries are shareable, bookmarkable, and restored on return.</li>
-        <li><b>Internationalisation</b> — Traditional Chinese and English, with AI output matching the interface language.</li>
+        <li><b>Two ways in</b>: add places one by one with a search box, or paste a plain-text itinerary from notes or a chat app.</li>
+        <li><b>Planning</b>: popular spots and spots where a pass saves money; search for your hotel, get nearby stations and public-transit routes.</li>
+        <li><b>Results by goal</b>: cheapest, fastest, simplest — each with a "why buy it this way". Multi-region trips are compared segment by segment.</li>
+        <li><b>Every number is traceable</b>: prices link to the official source with a checked date; rules the engine can't compute are stated as assumptions instead of silently assuming the best case.</li>
+        <li><b>How to buy</b>: purchase and refund notes expand in place, with the official wording.</li>
+        <li><b>Coming back</b>: trips save in the browser and flag price changes on return.</li>
+        <li><b>Cost control</b>: daily usage capped inside free quotas, with graceful degradation beyond that.</li>
       </ul>
-    </section>
-
-    <section class="block">
-      <h2 class="sec"><span class="en">User Journey</span>User journey</h2>
-      <p class="body">I broke the end-to-end path from "landing to purchase decision" into 8 stages, so the UI, front-end state, API calls, and AI summary all stay aligned to the core flow.</p>
-      <div class="steps">
-        <div class="step"><div class="n">A</div><h4>Landing</h4><p>Grasp the value proposition; enter a city at a prominent search entry.</p></div>
-        <div class="step"><div class="n">B</div><h4>Search</h4><p>AI grounding returns a structured resource list with source count & timestamp.</p></div>
-        <div class="step"><div class="n">C</div><h4>Select</h4><p>Tap or drag items into the itinerary with instant visual feedback.</p></div>
-        <div class="step"><div class="n">D</div><h4>Plan</h4><p>Drag to reorder across days; set per-day transit counts.</p></div>
-        <div class="step"><div class="n">E</div><h4>Auto-compare</h4><p>Any change recomputes (800ms debounce), outputting a structured comparison.</p></div>
-        <div class="step"><div class="n">F</div><h4>Summarize</h4><p>Stream a conclusion + reasons; flag the best-value option.</p></div>
-        <div class="step"><div class="n">G</div><h4>Buy</h4><p>Check terms / validity, then jump to the purchase link.</p></div>
-        <div class="step"><div class="n">H</div><h4>Share</h4><p>URL is the state — shareable, bookmarkable, editable on return.</p></div>
-      </div>
     </section>
 
     <section class="block">
       <h2 class="sec"><span class="en">Architecture</span>System architecture</h2>
-      <p class="body">The front-end and AI engine are deeply integrated; comparison runs through a rule engine that outputs structured results, which the AI then turns into readable advice — a progressive experience where the table arrives first and the summary follows.</p>
+      <p class="body">Two pipelines meet only at the contract data. The AI only reads and searches; all judgement and calculation is code, so the same input always gives the same answer.</p>
       <div class="flow">
-        <div class="fbox l-in"><div class="t">User input</div><div class="s">needs / query criteria</div></div>
+        <div class="fbox l-ai"><div class="t">① Find terms</div><div class="s">Gemini + Google Search → official URL → code checks</div></div>
         <div class="farrow"></div>
-        <div class="fbox l-fe"><div class="t">Front-end layer (Web / App)</div><div class="s">UI · query form · results</div></div>
+        <div class="fbox l-ai"><div class="t">② Read into a contract</div><div class="s">Gemini reads twice, results compared → schema validation</div></div>
         <div class="farrow"></div>
-        <div class="frow">
-          <div class="fbox l-ai"><div class="t">AI Prompt module</div><div class="s">system prompt · context</div></div>
-          <div class="fbox l-ai"><div class="t">Intent parsing & data request</div><div class="s">→ API parameters</div></div>
-        </div>
+        <div class="fbox l-eng"><div class="t">③ Pre-release checks</div><div class="s">Code checks + AI review → failures become yes/no questions for a human</div></div>
         <div class="farrow"></div>
-        <div class="fbox l-eng"><div class="t">Comparison engine</div><div class="s">aggregate prices & deals</div></div>
-        <div class="farrow"></div>
-        <div class="fbox l-eng"><div class="t">Data validation module</div><div class="s">cross-source · remove anomalies</div></div>
+        <div class="fbox l-out"><div class="t">Contract data</div><div class="s">All 8 Hokkaido passes produced by this pipeline</div></div>
         <div class="farrow"></div>
         <div class="frow">
-          <div class="fbox l-eng"><div class="t">History store & cache</div><div class="s">faster queries · trends</div></div>
-          <div class="fbox l-ext"><div class="t">External APIs</div><div class="s">ticket vendors · OTA · payments</div></div>
+          <div class="fbox l-fe"><div class="t">Web app</div><div class="s">Place search · paste itinerary · plan</div></div>
+          <div class="fbox l-ext"><div class="t">External APIs</div><div class="s">Google Places &amp; Routes · NAVITIME · FX</div></div>
         </div>
         <div class="farrow"></div>
-        <div class="fbox l-ai"><div class="t">AI response generation</div><div class="s">format results · personalise</div></div>
+        <div class="fbox l-eng"><div class="t">Pricing engine (pure rules)</div><div class="s">Validity, coverage, quotas, leg-by-leg transit · data checks on every run</div></div>
         <div class="farrow"></div>
-        <div class="fbox l-out"><div class="t">Output</div><div class="s">tables · charts · rationale</div></div>
+        <div class="fbox l-out"><div class="t">Results</div><div class="s">Three goals · why · sources and assumptions</div></div>
       </div>
-      <p class="note">APIs: GET /api/search · POST /api/compare · POST /api/summarize　|　standard error object { errorCode, message }</p>
+      <p class="note">Unit cost: about US$0.2–0.3 per trip plan, mostly map APIs rather than AI.</p>
     </section>
 
     <section class="block">
-      <h2 class="sec"><span class="en">Success Metrics</span>Success metrics</h2>
+      <h2 class="sec"><span class="en">Success Metrics</span>Metrics and status</h2>
+      <p class="body">Every metric is tied to a hypothesis; metrics without one aren't tracked.</p>
       <ul class="feat">
-        <li><b>Task completion rate</b> — share of users who build an itinerary with ≥3 attractions and view the comparison.</li>
-        <li><b>AI-value adoption</b> — share who open the "best-value" detail, or satisfaction with the AI summary.</li>
-        <li><b>Data accuracy</b> — user-reported price/pass errors below <span class="lead-num">0.5%</span>.</li>
-        <li><b>Engagement</b> — drag interactions per session and "add a day" frequency.</li>
+        <li><b>Task completion</b>: build a 3+ stop trip and view results, bar 70%. Not yet measured.</li>
+        <li><b>Decision change</b>: change the pass you planned to buy after seeing results, bar 50%. Not yet measured.</li>
+        <li><b>Does sourcing build trust</b>: "would buy on this advice" with vs without sources, gap above 30%. Shipped, not yet tested with people.</li>
+        <li><b>AI accuracy reading terms</b>: 61% on trap questions, measured. That low number is why the product exists.</li>
       </ul>
     </section>
+
     <section class="block">
-      <h2 class="sec"><span class="en">Artifacts</span>Project artifacts</h2>
-      <p class="body">Original planning documents from this project (excerpted; original docs are in Chinese):</p>
+      <h2 class="sec"><span class="en">What's Next</span>Next steps</h2>
+      <ul class="feat">
+        <li><b>Retrospective test</b>: friends who've been to Japan replay their real past trip and answer "would you have bought differently?". A small group, so results are signals, not rates.</li>
+        <li><b>More real data</b>: Tokyo and Osaka next, since most testers have been there.</li>
+      </ul>
+    </section>
+
+    <section class="block">
+      <h2 class="sec"><span class="en">Artifacts</span>Project documents</h2>
+      <p class="body">Early planning documents (excerpts, in Chinese). The shipped product differs from them; this page is current.</p>
       <div class="artifacts">
         <a class="artifact" href="../assets/ticket-compare-PRD.pdf" target="_blank" rel="noopener">
           <span class="ico">PDF</span>
-          <span class="atext"><b>Product Requirements (PRD)</b><small>Full version · problem / goals / features / metrics</small></span>
+          <span class="atext"><b>Product Requirements (PRD)</b><small>Early version · problem / goals / features / metrics</small></span>
         </a>
         <a class="artifact" href="../assets/ticket-compare-tech-blueprint.pdf" target="_blank" rel="noopener">
           <span class="ico">PDF</span>
-          <span class="atext"><b>Technical Blueprint</b><small>Architecture · API · front-end strategy</small></span>
+          <span class="atext"><b>Technical Blueprint</b><small>Early version · architecture · API · front-end</small></span>
         </a>
       </div>
     </section>
@@ -150,8 +157,8 @@
 
   <footer class="case">
     <div class="wrap">
-      <a href="travel-helper-en.html" class="btn btn-ghost">See the parent vision: Universal Travel Helper →</a>
-      <a href="../index.html#projects" class="btn btn-primary" style="margin-left:8px;">All projects</a>
+      <a href="https://passcompare.vercel.app" class="btn btn-primary" target="_blank" rel="noopener">Open the app →</a>
+      <a href="travel-helper-en.html" class="btn btn-ghost" style="margin-left:8px;">See the parent concept →</a>
     </div>
   </footer>
 </body>

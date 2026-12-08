@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>票券通卡比價王 — Case Study · 吳思竺 Wu Szu-Chu</title>
-<meta name="description" content="票券通卡比價王：AI 驅動的旅遊票券比價工具產品規劃。從策略決策、市場評估到 PRD 與系統架構規格的完整案例。">
+<meta name="description" content="票券通卡比價王：從規劃到上線的旅遊通票試算工具。用評測決定 AI 該做什麼，金額全部由規則引擎計算。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -25,14 +25,15 @@
     <div class="wrap">
       <p class="kicker">個人專案 · CASE STUDY</p>
       <h1>票券通卡比價王</h1>
-      <p class="lede">一款 AI 驅動的旅遊票券比價工具的產品規劃——讓旅客用拖曳規劃行程，系統近即時算出「最划算」的票券組合，降低自由行旅客的選擇困難與財務焦慮。</p>
-      <p class="note" style="margin-top:14px;">狀態：產品規劃與規格已完成，實作評估中。本頁呈現的是產品設計與決策過程（PRD／UJM／架構與 Prompt 規格），非已上線產品。</p>
+      <p class="lede">給已經有行程、正在猶豫要不要買通票的自由行旅客，一個可以反覆調整的票券試算工作區。排好行程，系統比對所有通票組合，告訴你怎麼買最省，以及為什麼。</p>
+      <p class="note" style="margin-top:14px;">狀態：MVP 已於 2026 年 12 月上線（<a href="https://passcompare.vercel.app" target="_blank" rel="noopener">passcompare.vercel.app</a>）。目前只有北海道使用真實票券資料，其他地區是示範資料；真人測試排在上線之後，還沒有使用者數據。</p>
       <div class="meta-row">
-        <span class="badge b-live">規劃完成 · 實作評估中</span>
-        <span class="chip">個人專案 · Solo PM · 產品規劃與規格</span>
+        <span class="badge b-live">已上線 · MVP</span>
+        <span class="chip">個人專案 · 從規劃到上線</span>
+        <span class="chip mono">Next.js · TypeScript</span>
         <span class="chip mono">Google Gemini API</span>
-        <span class="chip mono">Search Grounding</span>
-        <span class="chip mono">i18n 中/EN</span>
+        <span class="chip mono">Google Maps Platform</span>
+        <span class="chip mono">與 AI coding 工具協作開發</span>
       </div>
     </div>
   </header>
@@ -40,21 +41,21 @@
   <main class="wrap">
     <section class="block">
       <h2 class="sec"><span class="en">Problem</span>問題</h2>
-      <p class="body">自由行旅客在規劃行程時，面對五花八門的景點門票、城市通票與交通卡，感到混亂且難以比較。他們耗費大量時間，卻仍不確定自己的選擇是否最划算——這種不確定性帶來財務焦慮，影響整體旅遊體驗。</p>
+      <p class="body">自由行旅客在規劃行程時，面對五花八門的景點門票、城市通票與交通卡，很難比較。他們花很多時間研究，卻還是不確定自己買得對不對。</p>
       <div class="callout">
         <div class="lab">Core insight</div>
-        通用型 AI（ChatGPT/Gemini）能聊行程，卻缺三件事：<b>即時票價數據</b>、<b>視覺化規劃介面</b>、<b>專門的比價引擎</b>。機會就在這個缺口。
+        旅客買錯票，通常不是因為算錯錢，而是<b>讀錯條款</b>：效期從哪天算、哪些交通不含、某個景點是免費還是只打折。我實測發現，通用 AI 的算術幾乎不會錯，但讀條款的陷阱題只答對六成。機會在這裡。
       </div>
     </section>
 
     <section class="block">
       <h2 class="sec"><span class="en">The Decision</span>策略決策：為什麼是「比價王」</h2>
-      <p class="body">這是「萬能旅遊小幫手」母概念下的一個切點。我用 <b>CRISPE 結構</b>評估三個方案，依「用戶價值 × 技術可行性 × 實現成本」做取捨——在獨立 PM、有限資源的前提下，選擇能精準解決單一高價值痛點、且可控可交付的 MVP。</p>
+      <p class="body">這是「萬能旅遊小幫手」母概念下的一個切點。我用 <b>CRISPE 結構</b>評估三個方案，依「用戶價值 × 技術可行性 × 實現成本」做取捨，在一個人、資源有限的前提下，選能解決單一高價值痛點、而且做得完的 MVP。</p>
       <div class="tbl-scroll">
       <table class="tbl">
         <thead><tr><th>方案</th><th>用戶價值</th><th>技術可行性</th><th>實現成本</th><th>決策</th></tr></thead>
         <tbody>
-          <tr><td>A · 沉浸式預算守門員</td><td>最高</td><td class="hi">低</td><td>高</td><td>捨棄：數據與 AI 預估門檻過高，獨立難交付</td></tr>
+          <tr><td>A · 沉浸式預算守門員</td><td>最高</td><td class="hi">低</td><td>高</td><td>捨棄：數據與 AI 預估門檻過高，一個人做不完</td></tr>
           <tr class="pick"><td><b>B · 極簡比價王</b></td><td>高</td><td class="hi">高</td><td>可控</td><td><b class="hi">✓ 選為 MVP</b>：價值明確、成本聚焦</td></tr>
           <tr><td>C · 社群消費共筆</td><td>中</td><td>中</td><td>中</td><td>捨棄：數據品質不穩、偏離智能定位</td></tr>
         </tbody>
@@ -62,87 +63,93 @@
       </div>
       <div class="callout">
         <div class="lab">明確不做 · Out of scope</div>
-        MVP 聚焦「購票<b>前</b>的比價決策」，刻意不做記帳、超支提醒與旅途中消費追蹤——避免範疇膨脹、確保如期交付。
+        MVP 只做「購票<b>前</b>的決定」。記帳、旅途中消費追蹤、會員帳號、分享連結、英文介面、兒童票與多人同行都列在 MVP 之後，每一項都寫下了決定的理由。
       </div>
     </section>
 
     <section class="block">
-      <h2 class="sec"><span class="en">Solution</span>解法與核心功能</h2>
-      <p class="body">以下為規格中定義的核心功能與技術方案（設計階段）：</p>
+      <h2 class="sec"><span class="en">Key Decisions</span>關鍵決策：先做評測，再決定 AI 做什麼</h2>
+      <p class="body">每個關於 AI 的決定，我都先寫成一條可以被推翻的假設，定好門檻，再用測試決定。整個專案用假設台帳追蹤 21 條假設。</p>
+      <div class="tbl-scroll">
+      <table class="tbl">
+        <thead><tr><th>問題</th><th>測試</th><th>結果</th><th>決定</th></tr></thead>
+        <tbody>
+          <tr><td>金額該不該交給 AI 算？</td><td>同一組含陷阱的題目考 ChatGPT 與 Gemini</td><td>40 題答對 39 題</td><td>界線不變，金額仍由規則引擎算；但理由從「AI 會算錯」改成<b>可稽核、每次結果一樣</b></td></tr>
+          <tr><td>AI 讀得懂通票條款嗎？</td><td>3 張真實通票條款，標準答案由我讀官方原文寫，各跑 3 次</td><td>陷阱題 61%（門檻 80%）</td><td>不直接相信 AI 讀的結果，建一條「AI 讀、程式檢查、人工確認」的資料流程</td></tr>
+          <tr><td>在 prompt 加推論規則有用嗎？</td><td>換 3 張沒考過的票，比較加規則前後</td><td>前後都是 87%</td><td>沒效果，拿掉；剩下的錯改用資料欄位處理</td></tr>
+          <tr><td>官方沒寫清楚時，能用網路上的說法嗎？</td><td>遮住官方網站，只給非官方來源，4 個案例各跑 3 次，共三輪</td><td>36 次判斷，採用錯誤 0 次</td><td>只採用比官方最近一次改正更新的來源，舊說法一律不用</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2 class="sec"><span class="en">Solution</span>上線的功能</h2>
       <ul class="feat">
-        <li><b>AI 旅遊數據搜尋引擎</b>：串接 Google Gemini API 並開啟 Search grounding，流式回傳景點／門票／通票／交通票，確保資訊即時性。</li>
-        <li><b>視覺化行程規劃器</b>：可拖曳的雙欄介面（左側資源庫、右側多日行程區），含通票覆蓋提示、多地頁籤與每日交通次數設定。</li>
-        <li><b>全自動比價引擎</b>：行程任何變動即在後端重算所有購票組合，與「單獨全買」基準比較（800ms 防抖避免過載）。</li>
-        <li><b>AI 智能摘要</b>：把結構化比價結果轉成「結論＋原因＋差異點」的自然語言，醒目標記最划算方案，並附條款與更新時間提醒。</li>
-        <li><b>URL 為唯一事實來源（SSOT）</b>：地點／天數／項目等核心狀態寫入網址，可分享、可書籤、回訪自動還原。</li>
-        <li><b>國際化</b>：繁體中文與 English 雙語，AI 生成內容與介面語言一致。</li>
+        <li><b>兩個入口</b>：用搜尋框一個一個加景點，或直接貼上存在備忘錄、LINE 裡的純文字行程。</li>
+        <li><b>排行程</b>：熱門景點、通票可以省錢的景點；住宿用搜尋框找，系統建議附近車站並查大眾運輸路線。</li>
+        <li><b>比價結果分三個目標</b>：最省錢、最省時間、最簡單，每個都附「為什麼這樣買」。一份行程跨好幾個地區時分段比。</li>
+        <li><b>每個數字都追得到來源</b>：金額附官方來源連結與確認時間，算不了的規則寫在計算前提裡，不默默算成最好的情況。</li>
+        <li><b>怎麼買</b>：在原地展開購買方式與退票說明，附官方原文。</li>
+        <li><b>回訪</b>：行程自動存在瀏覽器，下次回來價格有變會提醒。</li>
+        <li><b>成本控制</b>：每日用量設在免費額度內，超過自動降級並告知使用者。</li>
       </ul>
-    </section>
-
-    <section class="block">
-      <h2 class="sec"><span class="en">User Journey</span>使用者旅程</h2>
-      <p class="body">我把「進站到做出購買決策」的端到端路徑拆成 8 個階段，讓 UI、前端狀態、API 串接與 AI 摘要都不偏離核心流程。</p>
-      <div class="steps">
-        <div class="step"><div class="n">A</div><h4>進站 Landing</h4><p>理解價值主張，於醒目入口輸入城市。</p></div>
-        <div class="step"><div class="n">B</div><h4>搜尋 Search</h4><p>AI grounding 取得結構化資源清單，標示來源數與生成時間。</p></div>
-        <div class="step"><div class="n">C</div><h4>挑選 Select</h4><p>點擊／拖曳加入行程，即時視覺回饋。</p></div>
-        <div class="step"><div class="n">D</div><h4>行程編排 Plan</h4><p>多日拖曳排序、設定每日交通次數。</p></div>
-        <div class="step"><div class="n">E</div><h4>自動比價 Compare</h4><p>行程一改即重算（800ms 防抖），輸出結構化比價。</p></div>
-        <div class="step"><div class="n">F</div><h4>AI 摘要 Summarize</h4><p>串流輸出結論＋原因，標記最划算方案。</p></div>
-        <div class="step"><div class="n">G</div><h4>決策購買 Buy</h4><p>確認條款／有效期，跳轉購買連結。</p></div>
-        <div class="step"><div class="n">H</div><h4>分享回訪 Share</h4><p>URL 即狀態，可分享、書籤、回來再改。</p></div>
-      </div>
     </section>
 
     <section class="block">
       <h2 class="sec"><span class="en">Architecture</span>系統架構</h2>
-      <p class="body">前端與 AI 引擎深度整合；比價邏輯走規則引擎輸出結構化結果，再由 AI 轉成可讀建議——表格先到、摘要後到的漸進式體驗。</p>
+      <p class="body">兩條線只在「合約資料」交會。AI 只做「讀」和「找」，判斷與計算都由程式做，同樣的輸入永遠得到同樣的答案。</p>
       <div class="flow">
-        <div class="fbox l-in"><div class="t">使用者輸入</div><div class="s">需求 / 查詢條件</div></div>
+        <div class="fbox l-ai"><div class="t">① 找條款</div><div class="s">Gemini＋Google 搜尋 → 官方網址 → 程式檢查</div></div>
         <div class="farrow"></div>
-        <div class="fbox l-fe"><div class="t">前端層（Web / App）</div><div class="s">UI · 查詢表單 · 結果展示</div></div>
+        <div class="fbox l-ai"><div class="t">② 讀成合約</div><div class="s">Gemini 讀兩次並比對 → 格式檢查</div></div>
         <div class="farrow"></div>
-        <div class="frow">
-          <div class="fbox l-ai"><div class="t">AI Prompt 模組</div><div class="s">系統提示 · 上下文管理</div></div>
-          <div class="fbox l-ai"><div class="t">意圖解析與資料請求</div><div class="s">轉換成 API 參數</div></div>
-        </div>
+        <div class="fbox l-eng"><div class="t">③ 上線前檢查</div><div class="s">程式檢查＋AI 核對 → 沒過的轉成中文是非題，由人確認</div></div>
         <div class="farrow"></div>
-        <div class="fbox l-eng"><div class="t">比價引擎</div><div class="s">聚合供應商票價與優惠</div></div>
-        <div class="farrow"></div>
-        <div class="fbox l-eng"><div class="t">資料驗證模組</div><div class="s">比對多來源 · 去除異常</div></div>
+        <div class="fbox l-out"><div class="t">合約資料</div><div class="s">北海道 8 張通票全部由這條流程產生</div></div>
         <div class="farrow"></div>
         <div class="frow">
-          <div class="fbox l-eng"><div class="t">歷史資料庫與快取</div><div class="s">加速查詢 · 趨勢分析</div></div>
-          <div class="fbox l-ext"><div class="t">外部 API</div><div class="s">票券供應商 · OTA · 金流</div></div>
+          <div class="fbox l-fe"><div class="t">網頁</div><div class="s">搜尋框加地點 · 貼上行程 · 排行程</div></div>
+          <div class="fbox l-ext"><div class="t">外部 API</div><div class="s">Google 地點與路線 · NAVITIME · 匯率</div></div>
         </div>
         <div class="farrow"></div>
-        <div class="fbox l-ai"><div class="t">AI 回應生成</div><div class="s">格式化結果 · 個人化推薦</div></div>
+        <div class="fbox l-eng"><div class="t">比價引擎（純規則）</div><div class="s">效期、涵蓋、額度、逐段交通 · 每次都跑資料檢查</div></div>
         <div class="farrow"></div>
-        <div class="fbox l-out"><div class="t">輸出結果</div><div class="s">表格 · 圖表 · 推薦理由</div></div>
+        <div class="fbox l-out"><div class="t">結果</div><div class="s">三個目標 · 為什麼這樣買 · 來源與計算前提</div></div>
       </div>
-      <p class="note">API：GET /api/search · POST /api/compare · POST /api/summarize　|　標準化錯誤物件 { errorCode, message }</p>
+      <p class="note">單位成本：排一次行程約 US$0.2～0.3，主要花在地圖 API，不是 AI。</p>
     </section>
 
     <section class="block">
-      <h2 class="sec"><span class="en">Success Metrics</span>成功指標</h2>
+      <h2 class="sec"><span class="en">Success Metrics</span>成功指標與現況</h2>
+      <p class="body">每個指標都綁一條假設，沒有綁到假設的指標不列。</p>
       <ul class="feat">
-        <li><b>任務完成率</b>：成功建立含 ≥3 個景點的行程並查看比價結果的比例。</li>
-        <li><b>AI 價值認同率</b>：點擊查看「最划算方案」詳情的比例，或對 AI 摘要的滿意度。</li>
-        <li><b>數據準確性</b>：使用者回報票價／通票資訊錯誤的比例 <span class="lead-num">&lt; 0.5%</span>。</li>
-        <li><b>活躍度</b>：單次 session 的拖曳互動次數，與「新增一天」的使用頻率。</li>
+        <li><b>任務完成率</b>：建立 3 個以上景點的行程並看完結果，門檻 70%。未量測。</li>
+        <li><b>決策改變率</b>：看完結果後改變原本打算買的票，門檻 50%。未量測。</li>
+        <li><b>來源標示有沒有用</b>：有來源與沒來源兩版，「敢照建議買」的比例差距要超過 30%。機制已上線，未測人。</li>
+        <li><b>AI 讀條款的正確率</b>：陷阱題 61%，已量測。這個數字低，正是這個產品存在的理由。</li>
       </ul>
     </section>
+
+    <section class="block">
+      <h2 class="sec"><span class="en">What's Next</span>下一步</h2>
+      <ul class="feat">
+        <li><b>回溯測試</b>：請去過日本的朋友用上次的真實行程走一次，問「看完會買不一樣的嗎？」。人數少，結果只當訊號，不算比例。</li>
+        <li><b>補真實資料</b>：東京、大阪去過的人最多，是下一個要換成真資料的地區。</li>
+      </ul>
+    </section>
+
     <section class="block">
       <h2 class="sec"><span class="en">Artifacts</span>專案文件</h2>
-      <p class="body">本專案的原始規劃文件（節錄、已整理）：</p>
+      <p class="body">早期規劃階段的文件（節錄）。上線版本跟這兩份有出入，以本頁為準。</p>
       <div class="artifacts">
         <a class="artifact" href="../assets/ticket-compare-PRD.pdf" target="_blank" rel="noopener">
           <span class="ico">PDF</span>
-          <span class="atext"><b>產品需求文件 (PRD)</b><small>完整版 · 問題 / 目標 / 功能 / 指標</small></span>
+          <span class="atext"><b>產品需求文件 (PRD)</b><small>早期版本 · 問題 / 目標 / 功能 / 指標</small></span>
         </a>
         <a class="artifact" href="../assets/ticket-compare-tech-blueprint.pdf" target="_blank" rel="noopener">
           <span class="ico">PDF</span>
-          <span class="atext"><b>技術藍圖 Technical Blueprint</b><small>系統架構 · API · 前端策略</small></span>
+          <span class="atext"><b>技術藍圖 Technical Blueprint</b><small>早期版本 · 系統架構 · API · 前端策略</small></span>
         </a>
       </div>
     </section>
@@ -150,8 +157,8 @@
 
   <footer class="case">
     <div class="wrap">
-      <a href="travel-helper.html" class="btn btn-ghost">看母概念：萬能旅遊小幫手 →</a>
-      <a href="../index.html#projects" class="btn btn-primary" style="margin-left:8px;">返回所有專案</a>
+      <a href="https://passcompare.vercel.app" class="btn btn-primary" target="_blank" rel="noopener">打開比價王 →</a>
+      <a href="travel-helper.html" class="btn btn-ghost" style="margin-left:8px;">看母概念：萬能旅遊小幫手 →</a>
     </div>
   </footer>
 </body>
