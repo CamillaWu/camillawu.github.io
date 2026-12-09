@@ -26,7 +26,7 @@
       <p class="kicker">個人專案 · CASE STUDY</p>
       <h1>票券通卡比價王</h1>
       <p class="lede">給已經有行程、正在猶豫要不要買通票的自由行旅客，一個可以反覆調整的票券試算工作區。排好行程，系統比對所有通票組合，告訴你怎麼買最省，以及為什麼。</p>
-      <p class="note" style="margin-top:14px;">狀態：MVP 已於 2026 年 12 月上線（<a href="https://passcompare.vercel.app" target="_blank" rel="noopener">passcompare.vercel.app</a>）。目前只有北海道使用真實票券資料，其他地區是示範資料；真人測試排在上線之後，還沒有使用者數據。</p>
+      <p class="note" style="margin-top:14px;">狀態：MVP 已於 2026 年 12 月上線（<a href="https://passcompare.vercel.app" target="_blank" rel="noopener">passcompare.vercel.app</a>）。目前 47 張通票讀自官方條款，涵蓋北海道、奧地利、香港、澳門、釜山、首爾（部分）與 5 張日本大範圍周遊券；東京、大阪的通票還是示範資料，畫面上會標明。程式碼公開在 <a href="https://github.com/CamillaWu/PassCompare" target="_blank" rel="noopener">GitHub</a>。真人測試排在上線之後，還沒有使用者數據。</p>
       <div class="meta-row">
         <span class="badge b-live">已上線 · MVP</span>
         <span class="chip">個人專案 · 從規劃到上線</span>
@@ -63,7 +63,7 @@
       </div>
       <div class="callout">
         <div class="lab">明確不做 · Out of scope</div>
-        MVP 只做「購票<b>前</b>的決定」。記帳、旅途中消費追蹤、會員帳號、分享連結、英文介面、兒童票與多人同行都列在 MVP 之後，每一項都寫下了決定的理由。
+        MVP 只做「購票<b>前</b>的決定」。記帳、旅途中消費追蹤、會員帳號、英文介面、兒童票與多人同行都列在 MVP 之後，每一項都寫下了決定的理由。
       </div>
     </section>
 
@@ -76,6 +76,7 @@
         <tbody>
           <tr><td>金額該不該交給 AI 算？</td><td>同一組含陷阱的題目考 ChatGPT 與 Gemini</td><td>40 題答對 39 題</td><td>界線不變，金額仍由規則引擎算；但理由從「AI 會算錯」改成<b>可稽核、每次結果一樣</b></td></tr>
           <tr><td>AI 讀得懂通票條款嗎？</td><td>3 張真實通票條款，標準答案由我讀官方原文寫，各跑 3 次</td><td>陷阱題 61%（門檻 80%）</td><td>不直接相信 AI 讀的結果，建一條「AI 讀、程式檢查、人工確認」的資料流程</td></tr>
+          <tr><td>產品顯示的票價準不準？</td><td>抽 50 筆跟官網對照</td><td>查得到官網的 48 筆全對</td><td>方向正確，但 50 筆證明不了 0.5% 的錯誤率門檻，持續抽驗</td></tr>
           <tr><td>在 prompt 加推論規則有用嗎？</td><td>換 3 張沒考過的票，比較加規則前後</td><td>前後都是 87%</td><td>沒效果，拿掉；剩下的錯改用資料欄位處理</td></tr>
           <tr><td>官方沒寫清楚時，能用網路上的說法嗎？</td><td>遮住官方網站，只給非官方來源，4 個案例各 3 次</td><td>三輪合計 36 次判斷，採用錯誤 0 次</td><td>只採用比官方最近一次改正更新的來源，舊說法一律不用</td></tr>
         </tbody>
@@ -89,7 +90,7 @@
       <ul class="feat">
         <li><b>決定由我做</b>：AI 遇到規格沒寫的情況要先問，並給 2～3 個選項和建議；我選了才動手，決定當下寫進文件，附日期與理由。</li>
         <li><b>文件是正本</b>：規格寫在 Obsidian，程式照文件改；改資料契約要先改文件。給 AI 的規則檔寫明正本在哪、哪些是封存。</li>
-        <li><b>完成要過驗證</b>：型別檢查、300 多條驗收檢查、瀏覽器實際看過；沒過就照實說。評測的標準答案只由我寫，不交給 AI。</li>
+        <li><b>完成要過驗證</b>：型別檢查、500 多條驗收檢查、瀏覽器實際看過；沒過就照實說。評測的標準答案只由我寫，不交給 AI。</li>
         <li><b>人只放在需要人的地方</b>：讀條款時程式和 AI 都過不了的規則，自動轉成中文是非題給我勾選。</li>
         <li><b>成本先講好</b>：跑 AI 前先報請求數與金額，每次 push 先問我。</li>
       </ul>
@@ -98,12 +99,12 @@
     <section class="block">
       <h2 class="sec"><span class="en">Solution</span>上線的功能</h2>
       <ul class="feat">
-        <li><b>兩個入口</b>：用搜尋框一個一個加景點，或直接貼上存在備忘錄、LINE 裡的純文字行程。</li>
+        <li><b>兩個入口</b>：用搜尋框一個一個加景點，或直接貼上存在備忘錄、LINE 裡的文字行程，也可以貼行程網址。</li>
         <li><b>排行程</b>：熱門景點、通票可以省錢的景點；住宿用搜尋框找，系統建議附近車站並查大眾運輸路線。</li>
-        <li><b>比價結果分三個目標</b>：最省錢、最省時間、最簡單，每個都附「為什麼這樣買」。一份行程跨好幾個地區時分段比。</li>
+        <li><b>比價結果分三個目標</b>：最省錢、最省時間、最簡單，每個都附「為什麼這樣買」。一份行程跨好幾個地區時分段比；跨國通票遇到兩種貨幣，換成通票的貨幣再比。</li>
         <li><b>每個數字都追得到來源</b>：金額附官方來源連結與確認時間，算不了的規則寫在計算前提裡，不默默算成最好的情況。</li>
         <li><b>怎麼買</b>：在原地展開購買方式與退票說明，附官方原文。</li>
-        <li><b>回訪</b>：行程自動存在瀏覽器，下次回來價格有變會提醒。</li>
+        <li><b>回訪與分享</b>：行程自動存在瀏覽器，下次回來價格有變會提醒；分享連結把整份行程放在網址 # 後面，不上傳伺服器。結果頁有回報問題的小表單。</li>
         <li><b>成本控制</b>：每日用量設在免費額度內，超過自動降級並告知使用者。</li>
       </ul>
     </section>
@@ -118,7 +119,7 @@
         <div class="farrow"></div>
         <div class="fbox l-eng"><div class="t">③ 上線前檢查</div><div class="s">程式檢查＋AI 核對 → 沒過的轉成中文是非題，由人確認</div></div>
         <div class="farrow"></div>
-        <div class="fbox l-out"><div class="t">合約資料</div><div class="s">北海道 8 張通票全部由這條流程產生</div></div>
+        <div class="fbox l-out"><div class="t">合約資料</div><div class="s">47 張通票全部由這條流程產生</div></div>
         <div class="farrow"></div>
         <div class="frow">
           <div class="fbox l-fe"><div class="t">網頁</div><div class="s">搜尋框加地點 · 貼上行程 · 排行程</div></div>
@@ -147,7 +148,8 @@
       <h2 class="sec"><span class="en">What's Next</span>下一步</h2>
       <ul class="feat">
         <li><b>回溯測試</b>：請去過日本的朋友用上次的真實行程走一次，問「看完會買不一樣的嗎？」。人數少，結果只當訊號，不算比例。</li>
-        <li><b>補真實資料</b>：東京、大阪去過的人最多，是下一個要換成真資料的地區。</li>
+        <li><b>補真實資料</b>：東京、大阪的門票已換成官網價，下一步是讀官方條款，把通票也換成真資料。</li>
+        <li><b>截圖與 PDF 匯入</b>：功能開發中，先定好門檻（地點讀對九成）再評測，過了才上線。</li>
       </ul>
     </section>
 
@@ -186,6 +188,7 @@
   <footer class="case">
     <div class="wrap">
       <a href="https://passcompare.vercel.app" class="btn btn-primary" target="_blank" rel="noopener">打開比價王 →</a>
+      <a href="https://github.com/CamillaWu/PassCompare" class="btn btn-ghost" target="_blank" rel="noopener" style="margin-left:8px;">看程式碼 →</a>
       <a href="travel-helper.html" class="btn btn-ghost" style="margin-left:8px;">看母概念：萬能旅遊小幫手 →</a>
     </div>
   </footer>

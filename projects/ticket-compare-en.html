@@ -26,7 +26,7 @@
       <p class="kicker">SIDE PROJECT · CASE STUDY</p>
       <h1>Ticket &amp; Pass Comparison</h1>
       <p class="lede">A workspace for independent travellers who already have an itinerary and can't decide whether a travel pass is worth it. Lay out the trip, and the system compares every pass combination and tells you the cheapest way to buy — and why.</p>
-      <p class="note" style="margin-top:14px;">Status: MVP launched in December 2026 (<a href="https://passcompare.vercel.app" target="_blank" rel="noopener">passcompare.vercel.app</a>). Only Hokkaido runs on real pass data; other regions use demo data. User testing comes after launch, so there is no user data yet. The product UI is Traditional Chinese.</p>
+      <p class="note" style="margin-top:14px;">Status: MVP launched in December 2026 (<a href="https://passcompare.vercel.app" target="_blank" rel="noopener">passcompare.vercel.app</a>). 47 passes are read from official terms, covering Hokkaido, Austria, Hong Kong, Macau, Busan, Seoul (partly) and 5 wide-area Japan rail passes; Tokyo and Osaka passes are still demo data, labelled on screen. The code is public on <a href="https://github.com/CamillaWu/PassCompare" target="_blank" rel="noopener">GitHub</a>. User testing comes after launch, so there is no user data yet. The product UI is Traditional Chinese.</p>
       <div class="meta-row">
         <span class="badge b-live">Live · MVP</span>
         <span class="chip">Side project · spec to launch</span>
@@ -63,7 +63,7 @@
       </div>
       <div class="callout">
         <div class="lab">Out of scope</div>
-        The MVP covers only the decision <b>before</b> buying. Expense tracking, accounts, share links, an English UI, child fares and group travel are all post-MVP, each with a written reason.
+        The MVP covers only the decision <b>before</b> buying. Expense tracking, accounts, an English UI, child fares and group travel are all post-MVP, each with a written reason.
       </div>
     </section>
 
@@ -76,6 +76,7 @@
         <tbody>
           <tr><td>Should the AI calculate prices?</td><td>ChatGPT and Gemini on the same trap-laden problems</td><td>39 of 40 correct</td><td>Prices still come from the rule engine, but the reason changed from "AI miscalculates" to <b>auditable and consistent every time</b></td></tr>
           <tr><td>Can the AI read pass terms?</td><td>3 real passes, answer key written by me from official terms, 3 runs each</td><td>61% on trap questions (bar: 80%)</td><td>Don't trust raw AI reads; build an "AI reads, code checks, human confirms" data pipeline</td></tr>
+          <tr><td>Are the prices shown accurate?</td><td>50 sampled prices checked against official sites</td><td>All 48 verifiable ones correct</td><td>Right direction, but 50 can't prove a 0.5% error bar; keep sampling</td></tr>
           <tr><td>Do reasoning rules in the prompt help?</td><td>3 unseen passes, with and without the rules</td><td>87% both ways</td><td>No effect, removed; remaining errors handled with data-contract fields</td></tr>
           <tr><td>Can unofficial sources fill gaps?</td><td>Official sites hidden, 4 cases × 3 runs</td><td>0 wrong adoptions in 36 judgements over three rounds</td><td>Only accept sources newer than the latest official revision</td></tr>
         </tbody>
@@ -89,7 +90,7 @@
       <ul class="feat">
         <li><b>I make the decisions</b>: when the spec doesn't cover a case, the AI asks first and offers 2–3 options with a recommendation; I choose, and the decision is written into the docs with date and reason.</li>
         <li><b>Docs are the source of truth</b>: specs live in Obsidian and code follows them; the data contract changes in the doc first. The AI's rules file says where the source of truth is and what is archived.</li>
-        <li><b>"Done" means verified</b>: type check, 300+ acceptance checks, and a real look in the browser; if anything fails, it says so. Evaluation answer keys are written by me, never by AI.</li>
+        <li><b>"Done" means verified</b>: type check, 500+ acceptance checks, and a real look in the browser; if anything fails, it says so. Evaluation answer keys are written by me, never by AI.</li>
         <li><b>Humans only where needed</b>: rules that fail both code checks and AI review become yes/no questions for me to tick.</li>
         <li><b>Cost agreed up front</b>: the AI reports request count and cost before any paid run, and asks before every push.</li>
       </ul>
@@ -98,12 +99,12 @@
     <section class="block">
       <h2 class="sec"><span class="en">Solution</span>What shipped</h2>
       <ul class="feat">
-        <li><b>Two ways in</b>: add places one by one with a search box, or paste a plain-text itinerary from notes or a chat app.</li>
+        <li><b>Two ways in</b>: add places one by one with a search box, or paste an itinerary from notes, a chat app, or a link.</li>
         <li><b>Planning</b>: popular spots and spots where a pass saves money; search for your hotel, get nearby stations and public-transit routes.</li>
-        <li><b>Results by goal</b>: cheapest, fastest, simplest — each with a "why buy it this way". Multi-region trips are compared segment by segment.</li>
+        <li><b>Results by goal</b>: cheapest, fastest, simplest — each with a "why buy it this way". Multi-region trips are compared segment by segment; cross-border passes are compared in the pass's own currency.</li>
         <li><b>Every number is traceable</b>: prices link to the official source with a checked date; rules the engine can't compute are stated as assumptions instead of silently assuming the best case.</li>
         <li><b>How to buy</b>: purchase and refund notes expand in place, with the official wording.</li>
-        <li><b>Coming back</b>: trips save in the browser and flag price changes on return.</li>
+        <li><b>Coming back and sharing</b>: trips save in the browser and flag price changes on return; share links keep the whole trip after the # in the URL, never uploaded. A small in-page form collects bug reports.</li>
         <li><b>Cost control</b>: daily usage capped inside free quotas, with graceful degradation beyond that.</li>
       </ul>
     </section>
@@ -118,7 +119,7 @@
         <div class="farrow"></div>
         <div class="fbox l-eng"><div class="t">③ Pre-release checks</div><div class="s">Code checks + AI review → failures become yes/no questions for a human</div></div>
         <div class="farrow"></div>
-        <div class="fbox l-out"><div class="t">Contract data</div><div class="s">All 8 Hokkaido passes produced by this pipeline</div></div>
+        <div class="fbox l-out"><div class="t">Contract data</div><div class="s">All 47 passes produced by this pipeline</div></div>
         <div class="farrow"></div>
         <div class="frow">
           <div class="fbox l-fe"><div class="t">Web app</div><div class="s">Place search · paste itinerary · plan</div></div>
@@ -147,7 +148,8 @@
       <h2 class="sec"><span class="en">What's Next</span>Next steps</h2>
       <ul class="feat">
         <li><b>Retrospective test</b>: friends who've been to Japan replay their real past trip and answer "would you have bought differently?". A small group, so results are signals, not rates.</li>
-        <li><b>More real data</b>: Tokyo and Osaka next, since most testers have been there.</li>
+        <li><b>More real data</b>: Tokyo and Osaka attraction prices are now official; their passes are next.</li>
+        <li><b>Screenshot and PDF import</b>: in development; the bar (90% of places read correctly) is set before the evaluation, and it ships only if it passes.</li>
       </ul>
     </section>
 
@@ -186,6 +188,7 @@
   <footer class="case">
     <div class="wrap">
       <a href="https://passcompare.vercel.app" class="btn btn-primary" target="_blank" rel="noopener">Open the app →</a>
+      <a href="https://github.com/CamillaWu/PassCompare" class="btn btn-ghost" target="_blank" rel="noopener" style="margin-left:8px;">View the code →</a>
       <a href="travel-helper-en.html" class="btn btn-ghost" style="margin-left:8px;">See the parent concept →</a>
     </div>
   </footer>
