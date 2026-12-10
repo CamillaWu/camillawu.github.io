@@ -26,7 +26,7 @@
       <p class="kicker">個人專案 · CASE STUDY</p>
       <h1>票券通卡比價王</h1>
       <p class="lede">給已經有行程、正在猶豫要不要買通票的自由行旅客，一個可以反覆調整的票券試算工作區。排好行程，系統比對所有通票組合，告訴你怎麼買最省，以及為什麼。</p>
-      <p class="note" style="margin-top:14px;">狀態：MVP 已於 2026 年 12 月上線（<a href="https://passcompare.vercel.app" target="_blank" rel="noopener">passcompare.vercel.app</a>）。目前 47 張通票讀自官方條款，涵蓋北海道、奧地利、香港、澳門、釜山、首爾（部分）與 5 張日本大範圍周遊券；東京、大阪的通票還是示範資料，畫面上會標明。程式碼公開在 <a href="https://github.com/CamillaWu/PassCompare" target="_blank" rel="noopener">GitHub</a>。真人測試排在上線之後，還沒有使用者數據。</p>
+      <p class="note" style="margin-top:14px;">狀態：MVP 已於 2026 年 12 月上線（<a href="https://passcompare.vercel.app" target="_blank" rel="noopener">passcompare.vercel.app</a>）。已上線 5 個地區、39 張讀自官方條款的通票（北海道、奧地利、釜山、香港、澳門）；另有 11 批熱門地區、208 張通票已讀完、待上線。其他地區的通票還是示範資料，畫面上會標明。程式碼公開在 <a href="https://github.com/CamillaWu/PassCompare" target="_blank" rel="noopener">GitHub</a>。真人測試排在上線之後，還沒有使用者數據。</p>
       <div class="meta-row">
         <span class="badge b-live">已上線 · MVP</span>
         <span class="chip">個人專案 · 從規劃到上線</span>
@@ -77,6 +77,8 @@
           <tr><td>金額該不該交給 AI 算？</td><td>同一組含陷阱的題目考 ChatGPT 與 Gemini</td><td>40 題答對 39 題</td><td>界線不變，金額仍由規則引擎算；但理由從「AI 會算錯」改成<b>可稽核、每次結果一樣</b></td></tr>
           <tr><td>AI 讀得懂通票條款嗎？</td><td>3 張真實通票條款，標準答案由我讀官方原文寫，各跑 3 次</td><td>陷阱題 61%（門檻 80%）</td><td>不直接相信 AI 讀的結果，建一條「AI 讀、程式檢查、人工確認」的資料流程</td></tr>
           <tr><td>產品顯示的票價準不準？</td><td>抽 50 筆跟官網對照</td><td>查得到官網的 48 筆全對</td><td>方向正確，但 50 筆證明不了 0.5% 的錯誤率門檻，持續抽驗</td></tr>
+          <tr><td>讀條款該用哪個模型？</td><td>同一份原文與 prompt，Claude Sonnet 對 Gemini Flash，各讀 3 張奧地利通票</td><td>影響金額的 18 欄：Sonnet 18/18；Gemini 兩次 16/18、14/18，錯在「太樂觀」</td><td>只當方向：樣本小、讀法不同，正式切換前要再做一次乾淨的比較</td></tr>
+          <tr><td>付費額度凍結，還有十幾個地區要讀怎麼辦？</td><td>改由對話中的 AI 直接讀官網原文，輸出同一格式、過同一套程式檢查；先比 Sonnet 與 Haiku</td><td>Haiku 漏了關鍵規則，只用 Sonnet；一晚讀完 11 批、208 張</td><td>零 API 花費，API 額度留給最後的獨立核對</td></tr>
           <tr><td>在 prompt 加推論規則有用嗎？</td><td>換 3 張沒考過的票，比較加規則前後</td><td>前後都是 87%</td><td>沒效果，拿掉；剩下的錯改用資料欄位處理</td></tr>
           <tr><td>官方沒寫清楚時，能用網路上的說法嗎？</td><td>遮住官方網站，只給非官方來源，4 個案例各 3 次</td><td>三輪合計 36 次判斷，採用錯誤 0 次</td><td>只採用比官方最近一次改正更新的來源，舊說法一律不用</td></tr>
         </tbody>
@@ -93,6 +95,7 @@
         <li><b>完成要過驗證</b>：型別檢查、500 多條驗收檢查、瀏覽器實際看過；沒過就照實說。評測的標準答案只由我寫，不交給 AI。</li>
         <li><b>人只放在需要人的地方</b>：讀條款時程式和 AI 都過不了的規則，自動轉成中文是非題給我勾選。</li>
         <li><b>成本先講好</b>：跑 AI 前先報請求數與金額，每次 push 先問我。</li>
+        <li><b>條款與隱私也是限制</b>：免費版 Gemini 的資料可能被拿去改善模型，所以使用者行程只走付費金鑰；日本路線 API 每月 500 次、條款禁止快取，所以不存結果，改用其他退路。</li>
       </ul>
     </section>
 
@@ -119,7 +122,7 @@
         <div class="farrow"></div>
         <div class="fbox l-eng"><div class="t">③ 上線前檢查</div><div class="s">程式檢查＋AI 核對 → 沒過的轉成中文是非題，由人確認</div></div>
         <div class="farrow"></div>
-        <div class="fbox l-out"><div class="t">合約資料</div><div class="s">47 張通票全部由這條流程產生</div></div>
+        <div class="fbox l-out"><div class="t">合約資料</div><div class="s">已上線的 39 張通票全部由這條流程產生</div></div>
         <div class="farrow"></div>
         <div class="frow">
           <div class="fbox l-fe"><div class="t">網頁</div><div class="s">搜尋框加地點 · 貼上行程 · 排行程</div></div>
@@ -148,7 +151,7 @@
       <h2 class="sec"><span class="en">What's Next</span>下一步</h2>
       <ul class="feat">
         <li><b>回溯測試</b>：請去過日本的朋友用上次的真實行程走一次，問「看完會買不一樣的嗎？」。人數少，結果只當訊號，不算比例。</li>
-        <li><b>補真實資料</b>：東京、大阪的門票已換成官網價，下一步是讀官方條款，把通票也換成真資料。</li>
+        <li><b>上線已讀完的 208 張</b>：東京、關西、沖繩、福岡、歐洲多個城市的通票已讀完並過程式檢查，補齊景點門票後陸續上線。</li>
         <li><b>截圖與 PDF 匯入</b>：功能開發中，先定好門檻（地點讀對九成）再評測，過了才上線。</li>
       </ul>
     </section>
