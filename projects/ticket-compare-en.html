@@ -31,7 +31,7 @@
         <span class="badge b-live">Live · MVP</span>
         <span class="chip">Side project · spec to launch</span>
         <span class="chip mono">Next.js · TypeScript</span>
-        <span class="chip mono">Google Gemini API</span>
+        <span class="chip mono">Claude API · Gemini API</span>
         <span class="chip mono">Google Maps Platform</span>
         <span class="chip mono">Built with AI coding tools</span>
       </div>
@@ -68,22 +68,59 @@
     </section>
 
     <section class="block">
-      <h2 class="sec"><span class="en">Key Decisions</span>Evaluate first, then decide what the AI does</h2>
-      <p class="body">Every AI decision started as a falsifiable hypothesis with a threshold, then a test. The project tracks 21 hypotheses in a hypothesis log.</p>
+      <h2 class="sec"><span class="en">Key Decisions</span>Four judgement calls</h2>
+      <p class="body">Every AI decision started as a falsifiable hypothesis with a threshold, then a test. The project has 261 logged product decisions, each with a date and reason.</p>
+
+      <div class="callout">
+        <div class="lab">① Testing competitors overturned my own pitch</div>
+        The original pitch was "AI miscalculates, we don't." I ran ChatGPT and Gemini on arithmetic ten times each: 39 of 40 correct. So the positioning moved from "trustworthy maths" to "a hands-on calculation workspace, correctly encoded rules, and implausible data blocked"; because it sells nothing, the answer can be "don't buy". Prices still come from the rule engine, but the reason became <b>auditable and consistent every time</b>.
+      </div>
+
+      <div class="callout">
+        <div class="lab">② Evaluations decide what the AI does and doesn't do</div>
+        On 3 real passes, Gemini scored 91% on ordinary questions but <b>61% on trick questions</b> (bar: 80%). Trick questions are scored separately so ordinary ones can't mask them. The AI only reads terms and never touches prices. Every rule it extracts goes through code checks; failures become yes/no questions in Chinese; unanswered ones are marked "uncertain", treated as not covered, and disclosed on screen.
+      </div>
       <div class="tbl-scroll">
       <table class="tbl">
         <thead><tr><th>Question</th><th>Test</th><th>Result</th><th>Decision</th></tr></thead>
         <tbody>
-          <tr><td>Should the AI calculate prices?</td><td>ChatGPT and Gemini on the same trap-laden problems</td><td>39 of 40 correct</td><td>Prices still come from the rule engine, but the reason changed from "AI miscalculates" to <b>auditable and consistent every time</b></td></tr>
-          <tr><td>Can the AI read pass terms?</td><td>3 real passes, answer key written by me from official terms, 3 runs each</td><td>61% on trap questions (bar: 80%)</td><td>Don't trust raw AI reads; build an "AI reads, code checks, human confirms" data pipeline</td></tr>
-          <tr><td>Are the prices shown accurate?</td><td>50 sampled prices checked against official sites</td><td>All 48 verifiable ones correct</td><td>Right direction, but 50 can't prove a 0.5% error bar; keep sampling</td></tr>
-          <tr><td>Which model should read the terms?</td><td>Same source and prompt, Claude Sonnet vs. Gemini Flash, 3 Austrian passes</td><td>18 price-affecting fields: Sonnet 18/18; Gemini 16/18 and 14/18 on two reads, erring on the optimistic side</td><td>Direction only: small sample, different setups; a clean comparison comes before any switch</td></tr>
-          <tr><td>Paid budget frozen with a dozen regions left?</td><td>Had the AI in the chat read official pages directly, same output format and same code checks; tested Sonnet vs. Haiku first</td><td>Haiku missed key rules, so Sonnet only; 208 passes across 11 batches in one night</td><td>Zero API spend; API budget saved for final independent checks</td></tr>
+          <tr><td>Are the prices shown accurate?</td><td>50 sampled prices checked against official sites</td><td>All 48 verifiable ones correct</td><td>Right direction, but 50 can't prove a 0.5% error bar; replaced by per-batch sampling audits (see ③)</td></tr>
           <tr><td>Do reasoning rules in the prompt help?</td><td>3 unseen passes, with and without the rules</td><td>87% both ways</td><td>No effect, removed; remaining errors handled with data-contract fields</td></tr>
           <tr><td>Can unofficial sources fill gaps?</td><td>Official sites hidden, 4 cases × 3 runs</td><td>0 wrong adoptions in 36 judgements over three rounds</td><td>Only accept sources newer than the latest official revision</td></tr>
         </tbody>
       </table>
       </div>
+
+      <div class="callout">
+        <div class="lab">③ AI-generated data gets a data-quality process</div>
+        When the paid budget was frozen, passes were read by the AI in the chat and shipped after code checks (11 batches in one night, zero API spend). I then questioned whether a single read was enough and added three standard data-quality practices. One test mattered: could any live data <b>overcharge</b> the comparison? Undercounting is only conservative; overcounting makes travellers buy the wrong pass.
+      </div>
+      <ul class="feat">
+        <li><b>Independent second read</b>: a blind re-read via API, with no sight of the first result, on 211 passes (batch API at half price, about US$13.6), compared field by field. 73 passes differed on price-affecting fields; all were reviewed and none overcounted. 8 start-time rules were genuinely wrong and were fixed before launch.</li>
+        <li><b>Per-batch sampling audits</b>: 102 passes sampled against official sites; 0 price errors in the 94 with findable prices, and all 11 sampled rules correct.</li>
+        <li><b>Convergence metric</b>: data-contract changes per 10 new passes fell from 1.4 to 0.7, 0.4, then 0, so the format is stable rather than redesigned for every new region.</li>
+      </ul>
+
+      <div class="callout">
+        <div class="lab">④ Models and workflows within budget, quotas and terms</div>
+        Model choice and cost followed the same method: set the bar, measure, then decide; and after one overrun, change the process.
+      </div>
+      <ul class="feat">
+        <li><b>Model</b>: itinerary reading moved from Gemini to Claude Sonnet, falling back to Gemini when credit runs out. On screenshot/PDF import of 73 places, Sonnet got 69 (94.5%) and Haiku 65, one short of the 90% bar, so the cheaper model was rejected.</li>
+        <li><b>Cost</b>: one automated pass-discovery evaluation used 5.2M input tokens (US$13.89); background reading for a niche region cost US$20–30, ten times the estimate. Fixes: every run pre-reserves a spend cap and stops at it; background reading is queued and needs my approval, using subscription capacity in the chat. About 45% of the monthly Claude API credit was used.</li>
+        <li><b>Rules before code</b>: the PRD's rules were split into 8 functional specs following the traveller's journey; 93 rules are numbered and written as Given/When/Then, each tagged to an acceptance test. Rule changes go spec → test → code, and a doc checker blocks anything that doesn't line up.</li>
+        <li><b>Knowing when data goes stale</b>: 188 official pass pages are compared daily, notify-only while the false-alarm rate is measured, before deciding whether the site should flag "being verified" automatically. Sites whose terms forbid scraping are not fetched.</li>
+      </ul>
+    </section>
+
+    <section class="block">
+      <h2 class="sec"><span class="en">Results</span>Results</h2>
+      <ul class="feat">
+        <li>22 regions, 383 passes and 326 attraction tickets live.</li>
+        <li>All 1,077 acceptance checks pass; all 93 rules trace to a test or evaluation. 141 PRs merged in one month.</li>
+        <li>0 price errors in 94 sampled passes; blind re-read of 211 passes found no live data that overcounts.</li>
+        <li><b>Misses are reported as misses</b>: automated pass discovery (Austria 15/29 series, all three bars missed; after a method change the 4-region version found 10/10 main series, but it is not yet fully automatic, so live passes are still chosen by rules and confirmed by a person); data-guard false-alarm rate 24% (bar: 20%).</li>
+      </ul>
     </section>
 
     <section class="block">
@@ -92,10 +129,10 @@
       <ul class="feat">
         <li><b>I make the decisions</b>: when the spec doesn't cover a case, the AI asks first and offers 2–3 options with a recommendation; I choose, and the decision is written into the docs with date and reason.</li>
         <li><b>Docs are the source of truth</b>: specs live in Obsidian and code follows them; the data contract changes in the doc first. The AI's rules file says where the source of truth is and what is archived.</li>
-        <li><b>"Done" means verified</b>: type check, 500+ acceptance checks, and a real look in the browser; if anything fails, it says so. Evaluation answer keys are written by me, never by AI.</li>
+        <li><b>"Done" means verified</b>: type check, 1,077 acceptance checks, and a real look in the browser, with CI running on every push; if anything fails, it says so. Evaluation answer keys are written by me, never by AI.</li>
         <li><b>Humans only where needed</b>: rules that fail both code checks and AI review become yes/no questions for me to tick.</li>
-        <li><b>Cost agreed up front</b>: the AI reports request count and cost before any paid run, and asks before every push.</li>
-        <li><b>Terms and privacy are constraints too</b>: free-tier Gemini data may be used to improve models, so user itineraries only go through the paid key; the Japan routing API allows 500 calls a month and forbids caching, so results aren't stored and there's a fallback.</li>
+        <li><b>Cost agreed up front</b>: every paid AI run is quoted first and logged automatically afterwards.</li>
+        <li><b>Terms are constraints too</b>: the Japan routing API allows 500 calls a month and forbids caching, so results aren't stored and there's a fallback.</li>
       </ul>
     </section>
 
@@ -120,7 +157,7 @@
         <div class="farrow"></div>
         <div class="fbox l-ai"><div class="t">② Read into a contract</div><div class="s">Gemini reads twice, results compared → schema validation</div></div>
         <div class="farrow"></div>
-        <div class="fbox l-eng"><div class="t">③ Pre-release checks</div><div class="s">Code checks + AI review → failures become yes/no questions for a human</div></div>
+        <div class="fbox l-eng"><div class="t">③ Pre-release checks</div><div class="s">Code checks + blind re-read + sampling audits → failures become yes/no questions for a human</div></div>
         <div class="farrow"></div>
         <div class="fbox l-out"><div class="t">Contract data</div><div class="s">Terms for live passes are read by this pipeline (a few curated by hand)</div></div>
         <div class="farrow"></div>
@@ -141,7 +178,7 @@
       <p class="body">Every metric is tied to a hypothesis; metrics without one aren't tracked.</p>
       <ul class="feat">
         <li><b>Task completion</b>: build a 3+ stop trip and view results, bar 70%. Not yet measured.</li>
-        <li><b>Decision change</b>: change the pass you planned to buy after seeing results, bar 50%. Not yet measured.</li>
+        <li><b>Decision change</b>: change the pass you planned to buy after seeing results, bar 50%. Tracking and funnel are live; the retrospective test is set for January.</li>
         <li><b>Does sourcing build trust</b>: "would buy on this advice" with vs without sources, gap above 30%. Shipped, not yet tested with people.</li>
         <li><b>AI accuracy reading terms</b>: 61% on trap questions, measured. That low number is why the product exists.</li>
       </ul>
