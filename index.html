@@ -151,6 +151,12 @@
         .pdr-v { font-size: .94rem; color: var(--ink-soft); line-height: 1.55; }
         .pdr-v .hl { color: var(--accent); font-weight: 700; }
         .more { margin-top: 14px; border-top: 1px dashed var(--line, #e4e6ef); padding-top: 10px; }
+        /* 收合時同一排卡片等高、「看細節」貼齊底部；只有展開的那張會變長（高度由下方 script 算） */
+        .projects .card { display: flex; flex-direction: column; }
+        .projects .card > .more { margin-top: auto; }
+        .projects .card > .tag { align-self: flex-start; }
+        .projects .card > .pdr { margin-bottom: 14px; }
+        .projects.measuring .more[open] > :not(summary) { display: none; }
         .more summary { cursor: pointer; list-style: none; font-family: var(--mono); font-size: .82rem; font-weight: 600; color: var(--accent); }
         .more summary::-webkit-details-marker { display: none; }
         .more summary::after { content: " ▾"; }
@@ -523,6 +529,30 @@
             entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
         }, { threshold: 0.12 });
         document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    </script>
+    <script>
+    // 收合狀態下，同一排卡片取最高的那張當最小高度；展開時只有自己變長，隔壁不會被撐高
+    (function(){
+        function equalize(){
+            document.querySelectorAll('.projects').forEach(function(grid){
+                var cards=[].slice.call(grid.querySelectorAll(':scope > .card'));
+                grid.classList.add('measuring');
+                cards.forEach(function(c){ c.style.minHeight=''; });
+                var rows={};
+                cards.forEach(function(c){ var t=c.offsetTop; (rows[t]=rows[t]||[]).push(c); });
+                var base=new Map(); cards.forEach(function(c){ base.set(c,c.offsetHeight); });
+                grid.classList.remove('measuring');
+                Object.keys(rows).forEach(function(t){
+                    var h=Math.max.apply(null,rows[t].map(function(c){return base.get(c);}));
+                    rows[t].forEach(function(c){ c.style.minHeight=h+'px'; });
+                });
+            });
+        }
+        window.addEventListener('load',equalize);
+        window.addEventListener('resize',equalize);
+        document.addEventListener('toggle',function(e){ if(e.target.classList && e.target.classList.contains('more')) equalize(); },true);
+        if(document.fonts&&document.fonts.ready) document.fonts.ready.then(equalize);
+    })();
     </script>
 </body>
 </html>
