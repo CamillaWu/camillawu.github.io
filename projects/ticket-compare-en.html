@@ -26,7 +26,7 @@
       <p class="kicker">SIDE PROJECT · CASE STUDY</p>
       <h1>Ticket &amp; Pass Comparison</h1>
       <p class="lede">A workspace for independent travellers who already have an itinerary and can't decide whether a travel pass is worth it. Lay out the trip, and the system compares every pass combination and tells you the cheapest way to buy — and why.</p>
-      <p class="note" style="margin-top:14px;">Status: MVP launched in December 2026 (<a href="https://passcompare.vercel.app" target="_blank" rel="noopener">passcompare.vercel.app</a>). 22 regions and 383 passes are live across Japan, Korea, Hong Kong/Macau, Europe and the US (a few transit tickets are curated by hand), and all 1,077 acceptance checks pass. The code is public on <a href="https://github.com/CamillaWu/PassCompare" target="_blank" rel="noopener">GitHub</a>. User testing comes after launch, so there is no user data yet. The product UI is Traditional Chinese.</p>
+      <p class="note" style="margin-top:14px;">Status: MVP launched in December 2026 (<a href="https://passcompare.vercel.app" target="_blank" rel="noopener">passcompare.vercel.app</a>). 22 regions and 383 passes are live across Japan, Korea, Hong Kong/Macau, Europe and the US, and all 1,077 acceptance checks pass. The code is public on <a href="https://github.com/CamillaWu/PassCompare" target="_blank" rel="noopener">GitHub</a>. Data accuracy was checked with evaluations and sampling audits before launch; user testing starts in January. The product UI is Traditional Chinese.</p>
       <div class="meta-row">
         <span class="badge b-live">Live · MVP</span>
         <span class="chip">Side project · spec to launch</span>
@@ -44,18 +44,18 @@
       <p class="body">Independent travellers face a maze of attraction tickets, city passes, and transit cards. They spend hours researching and still aren't sure they bought the right thing.</p>
       <div class="callout">
         <div class="lab">Core insight</div>
-        People rarely buy the wrong pass because of bad arithmetic. They buy it because they <b>misread the terms</b>: when validity starts, which transit is excluded, whether an attraction is free or only discounted. In my tests, general-purpose AI almost never got the arithmetic wrong, but got only about 60% of the tricky term questions right. That gap is the opportunity.
+        People rarely buy the wrong pass because of bad arithmetic. They buy it because they <b>misread the terms</b>: when validity starts, which transit is excluded, whether an attraction is free or only discounted. In my tests, general-purpose AI almost never got the arithmetic wrong, but got only 61% of the trick questions on pass terms right. That gap is the opportunity.
       </div>
     </section>
 
     <section class="block">
       <h2 class="sec"><span class="en">The Decision</span>Why this product</h2>
-      <p class="body">This is one slice of a broader concept, the Universal Travel Helper. I used a <b>CRISPE</b> framing to compare three options on user value × technical feasibility × cost, and picked the MVP one person could actually ship that solves a single high-value pain point.</p>
+      <p class="body">This is one slice of a broader concept, the Universal Travel Helper. I compared three options on user value, technical feasibility and cost, and picked an MVP that solves one high-value problem and could actually ship with limited resources.</p>
       <div class="tbl-scroll">
       <table class="tbl">
         <thead><tr><th>Option</th><th>User value</th><th>Feasibility</th><th>Cost</th><th>Decision</th></tr></thead>
         <tbody>
-          <tr><td>A · Immersive budget guard</td><td>Highest</td><td class="hi">Low</td><td>High</td><td>Dropped: data and AI-forecast bar too high for one person</td></tr>
+          <tr><td>A · Immersive budget guard</td><td>Highest</td><td class="hi">Low</td><td>High</td><td>Dropped: needs data and forecast accuracy an MVP can't reach</td></tr>
           <tr class="pick"><td><b>B · Lean pass comparison</b></td><td>High</td><td class="hi">High</td><td>Contained</td><td><b class="hi">✓ Chosen as MVP</b>: clear value, focused cost</td></tr>
           <tr><td>C · Community spend log</td><td>Medium</td><td>Medium</td><td>Medium</td><td>Dropped: unstable data quality, off-positioning</td></tr>
         </tbody>
@@ -73,7 +73,7 @@
 
       <div class="callout">
         <div class="lab">① Testing competitors overturned my own pitch</div>
-        The original pitch was "AI miscalculates, we don't." I ran ChatGPT and Gemini on arithmetic ten times each: 39 of 40 correct. So the positioning moved from "trustworthy maths" to "a hands-on calculation workspace, correctly encoded rules, and implausible data blocked"; because it sells nothing, the answer can be "don't buy". Prices still come from the rule engine, but the reason became <b>auditable and consistent every time</b>.
+        The original pitch was "AI miscalculates, we don't." I ran ChatGPT and Gemini on arithmetic ten times each: 39 of 40 correct. So I changed the pitch from "trustworthy maths" to three things: travellers can tweak the calculation themselves, pass rules are written as code so the maths is right, and implausible data is blocked before launch; because it sells nothing, the answer can be "don't buy". Prices still come from the rule engine, but the reason became <b>auditable and consistent every time</b>.
       </div>
 
       <div class="callout">
@@ -93,7 +93,7 @@
 
       <div class="callout">
         <div class="lab">③ AI-generated data gets a data-quality process</div>
-        When the paid budget was frozen, passes were read by the AI in the chat and shipped after code checks (11 batches in one night, zero API spend). I then questioned whether a single read was enough and added three standard data-quality practices. One test mattered: could any live data <b>overcharge</b> the comparison? Undercounting is only conservative; overcounting makes travellers buy the wrong pass.
+        While the paid API budget was frozen, I kept going by having the AI read source pages in a chat on my subscription, with code checks on every result (11 batches in one night, zero API spend). One read isn't reliable enough on its own, so I added three standard data-quality checks. One test mattered: could any live data <b>overcharge</b> the comparison? Undercounting is only conservative; overcounting makes travellers buy the wrong pass.
       </div>
       <ul class="feat">
         <li><b>Independent second read</b>: a blind re-read via API, with no sight of the first result, on 211 passes (batch API at half price, about US$13.6), compared field by field. 73 passes differed on price-affecting fields; all were reviewed and none overcounted. 8 start-time rules were genuinely wrong and were fixed before launch.</li>
@@ -107,7 +107,7 @@
       </div>
       <ul class="feat">
         <li><b>Model</b>: itinerary reading moved from Gemini to Claude Sonnet, falling back to Gemini when credit runs out. On screenshot/PDF import of 73 places, Sonnet got 69 (94.5%) and Haiku 65, one short of the 90% bar, so the cheaper model was rejected.</li>
-        <li><b>Cost</b>: one automated pass-discovery evaluation used 5.2M input tokens (US$13.89); background reading for a niche region cost US$20–30, ten times the estimate. Fixes: every run pre-reserves a spend cap and stops at it; background reading is queued and needs my approval, using subscription capacity in the chat. About 45% of the monthly Claude API credit was used.</li>
+        <li><b>Cost</b>: background reading for a niche region cost US$20–30, ten times the estimate. Fixes: every run pre-reserves a spend cap and stops at it; background reading is queued and needs my approval, using subscription capacity in the chat. About 45% of the monthly Claude API credit was used.</li>
         <li><b>Rules before code</b>: the PRD's rules were split into 8 functional specs following the traveller's journey; 93 rules are numbered and written as Given/When/Then, each tagged to an acceptance test. Rule changes go spec → test → code, and a doc checker blocks anything that doesn't line up.</li>
         <li><b>Knowing when data goes stale</b>: 188 official pass pages are compared daily, notify-only while the false-alarm rate is measured, before deciding whether the site should flag "being verified" automatically. Sites whose terms forbid scraping are not fetched.</li>
       </ul>
@@ -119,7 +119,6 @@
         <li>22 regions, 383 passes and 326 attraction tickets live.</li>
         <li>All 1,077 acceptance checks pass; all 93 rules trace to a test or evaluation. 141 PRs merged in one month.</li>
         <li>0 price errors in 94 sampled passes; blind re-read of 211 passes found no live data that overcounts.</li>
-        <li><b>Misses are reported as misses</b>: automated pass discovery (Austria 15/29 series, all three bars missed; after a method change the 4-region version found 10/10 main series, but it is not yet fully automatic, so live passes are still chosen by rules and confirmed by a person); data-guard false-alarm rate 24% (bar: 20%).</li>
       </ul>
     </section>
 
@@ -144,7 +143,7 @@
         <li><b>Results by goal</b>: cheapest, fastest, simplest — each with a "why buy it this way". Multi-region trips are compared segment by segment; cross-border passes are compared in the pass's own currency.</li>
         <li><b>Every number is traceable</b>: prices link to the official source with a checked date; rules the engine can't compute are stated as assumptions instead of silently assuming the best case.</li>
         <li><b>How to buy</b>: purchase and refund notes expand in place, with the official wording.</li>
-        <li><b>Coming back and sharing</b>: trips save in the browser and flag price changes on return; share links keep the whole trip after the # in the URL, never uploaded. A small in-page form collects bug reports.</li>
+        <li><b>Coming back and sharing</b>: trips save in the browser and flag price changes on return; share links keep the whole trip after the # in the URL, never uploaded.</li>
         <li><b>Cost control</b>: daily usage capped inside free quotas, with graceful degradation beyond that.</li>
       </ul>
     </section>
@@ -153,7 +152,7 @@
       <h2 class="sec"><span class="en">Architecture</span>System architecture</h2>
       <p class="body">Two pipelines meet only at the contract data. The AI only reads and searches; all judgement and calculation is code, so the same input always gives the same answer.</p>
       <div class="flow">
-        <div class="fbox l-ai"><div class="t">① Find terms</div><div class="s">Gemini + Google Search → official URL → code checks</div></div>
+        <div class="fbox l-ai"><div class="t">① Find terms (experimental)</div><div class="s">Gemini + Google Search → official URL → code checks · live passes confirmed by a person</div></div>
         <div class="farrow"></div>
         <div class="fbox l-ai"><div class="t">② Read into a contract</div><div class="s">Gemini reads twice, results compared → schema validation</div></div>
         <div class="farrow"></div>
@@ -180,15 +179,17 @@
         <li><b>Task completion</b>: build a 3+ stop trip and view results, bar 70%. Not yet measured.</li>
         <li><b>Decision change</b>: change the pass you planned to buy after seeing results, bar 50%. Tracking and funnel are live; the retrospective test is set for January.</li>
         <li><b>Does sourcing build trust</b>: "would buy on this advice" with vs without sources, gap above 30%. Shipped, not yet tested with people.</li>
-        <li><b>AI accuracy reading terms</b>: 61% on trap questions, measured. That low number is why the product exists.</li>
+        <li><b>Accuracy of live data</b>: 0 price errors in 94 sampled passes; a blind re-read of 211 passes found nothing that overcounts. Measured.</li>
       </ul>
     </section>
 
     <section class="block">
       <h2 class="sec"><span class="en">What's Next</span>Next steps</h2>
       <ul class="feat">
-        <li><b>Retrospective test</b>: friends who've been to Japan replay their real past trip and answer "would you have bought differently?". A small group, so results are signals, not rates.</li>
+        <li><b>Retrospective test</b>: independent travellers who've been to Japan replay their last real trip and answer "would you have bought differently?". A small group, so results are signals, not rates.</li>
                 <li><b>Measure the page monitor</b>: 188 official pass pages are compared daily, notify-only for now; the false-alarm rate is measured in January before deciding whether to automate.</li>
+        <li><b>Automated pass discovery</b>: not at the bar yet (10/10 main series across 4 regions after a method change, but a person still has to confirm), so live passes are chosen by rules and confirmed by a person.</li>
+        <li><b>Data guard</b>: false-alarm rate is 24%, still above the 20% bar.</li>
       </ul>
     </section>
 
